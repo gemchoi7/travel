@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>🇯🇵 하코다테 연말연시 여행 일정</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f2f2f4;
+    color: #1a1a1a;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+.hero {
+background: linear-gradient(160deg, #0b1d3a 0%, #23456e 55%, #5b86b8 100%);
+padding: 52px 24px 40px;
+color: #fff;
+position: relative;
+overflow: hidden;
+}
+.hero-flag  { font-size:40px; margin-bottom:10px; }
+.hero-title { font-size:28px; font-weight:900; letter-spacing:-.5px; }
+.hero-sub   { font-size:13px; color:rgba(255,255,255,.65); margin-top:5px; }
+.hero-cities{ display:flex; gap:8px; margin-top:22px; flex-wrap:wrap; }
+.city-badge {
+background:rgba(255,255,255,.13);
+border:1px solid rgba(255,255,255,.22);
+border-radius:20px; padding:6px 13px;
+font-size:12px; font-weight:600;
+cursor: pointer;
+white-space: nowrap;
+}
+.util-link {
+position:absolute; right:24px; z-index:5;
+font-size:12px; font-weight:600;
+color:rgba(255,255,255,.85);
+text-decoration:underline; text-underline-offset:3px;
+white-space:nowrap;
+}
+.hero-note {
+margin-top:16px; font-size:11px; color:rgba(255,255,255,.55);
+background:rgba(255,255,255,.08); padding:8px 12px; border-radius:10px;
+line-height:1.5;
+}
+.section-header {
+background:#fff; padding:14px 18px 12px;
+display:flex; align-items:center; justify-content:space-between;
+position:sticky; top:0; z-index:20;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+border-bottom:1px solid #ebebeb;
+}
+.section-left{ display:flex; align-items:center; gap:8px; }
+.section-emoji{ font-size:17px; }
+.section-city { font-size:16px; font-weight:900; letter-spacing:-.4px; }
+.section-period{
+font-size:11px; color:#999; font-weight:600;
+background:#f5f5f7; padding:3px 9px; border-radius:20px;
+}
+.section-hotel{
+font-size:11px; color:#3d6b8a; background:#e8f0f5;
+padding:4px 10px; border-radius:20px; font-weight:700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.18s, color 0.18s, transform 0.12s;
+}
+.section-hotel:hover {
+  background: #3d6b8a;
+  color: #fff;
+  transform: scale(1.04);
+}
+.section-hotel.tbd{
+  color:#a08a3c; background:#fbf4e2; cursor:default;
+}
+.section-hotel.tbd:hover{ background:#fbf4e2; color:#a08a3c; transform:none; }
+
+.day-block{ background:#fff; margin-bottom:8px; }
+.day-header{
+padding:16px 18px 12px;
+display:flex; align-items:center; justify-content:space-between;
+border-bottom:1px solid #f5f5f7;
+}
+.day-left{ display:flex; align-items:baseline; gap:10px; }
+.day-num  { font-size:16px; font-weight:900; color:#111; }
+.day-date { font-size:13px; color:#777; font-weight:500; }
+.day-theme{
+font-size:12px; color:#3d6b8a; font-weight:700;
+background:#e8f0f5; padding:3px 10px; border-radius:20px;
+white-space:nowrap;
+}
+.day-theme.star{ color:#a8461f; background:#fdece1; }
+
+.timeline{ padding:6px 18px 2px; }
+.tl-item{
+display:flex; gap:14px;
+padding:10px 0; position:relative;
+}
+.tl-item:not(:last-child)::after{
+content:''; position:absolute;
+left:5px; top:26px; bottom:-10px;
+width:1.5px; background:#e5e5e5;
+}
+.tl-dot{
+width:11px; height:11px; border-radius:50%;
+background:#c8c8c8; flex-shrink:0; margin-top:5px;
+}
+.tl-dot.blue  { background:#3d6b8a; box-shadow:0 0 0 3px rgba(61,107,138,.18); }
+.tl-dot.orange{ background:#e07b39; box-shadow:0 0 0 3px rgba(224,123,57,.18); }
+.tl-pin{
+font-size:15px; flex-shrink:0;
+margin-top:1px; line-height:1;
+width:16px; text-align:center;
+}
+.tl-content{ flex:1; }
+.tl-label{ font-size:14px; font-weight:700; color:#111; line-height:1.45; }
+.tl-label.main{ font-size:15px; font-weight:800; color:#152736; }
+.tl-desc{ font-size:12px; color:#999; line-height:1.55; margin-top:2px; }
+.tl-time{ font-size:11px; color:#bbb; font-weight:700; margin-right:5px; }
+.tl-tags{ display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+.tag{
+display:inline-block; font-size:11px; font-weight:700;
+padding:2px 8px; border-radius:10px;
+}
+.tag-orange{ color:#c4611a; background:#fef0e4; }
+.tag-blue  { color:#3d6b8a; background:#e8f0f5; }
+.tag-green { color:#1e8c5e; background:#e2f5ec; }
+.tag-red   { color:#c0392b; background:#fde8e6; }
+.tag-gold  { color:#a08a3c; background:#fbf4e2; }
+.tag-star  { color:#a8461f; background:#fdece1; }
+.tag-purple{ color:#7a4fa0; background:#f2e9f8; }
+
+.photo-strip{
+display:flex; gap:8px;
+padding:8px 18px 14px;
+overflow-x:auto; scrollbar-width:none;
+}
+.photo-strip::-webkit-scrollbar{ display:none; }
+.photo-card{
+flex-shrink:0; width:140px; height:95px;
+border-radius:12px; overflow:hidden;
+background:#dde0e5; position:relative;
+}
+.photo-card img{
+width:100%; height:100%; object-fit:cover; display:block;
+transition:transform .3s ease;
+}
+.photo-card:hover img{ transform:scale(1.04); }
+.photo-label{
+position:absolute; bottom:0; left:0; right:0;
+background:linear-gradient(transparent,rgba(0,0,0,.58));
+color:#fff; font-size:10px; font-weight:700;
+padding:16px 8px 6px;
+}
+
+.tbd-banner{
+margin:10px 18px 4px; padding:10px 12px;
+background:#fbf4e2; border:1px dashed #d9c584;
+border-radius:10px; font-size:11.5px; color:#8a7530;
+line-height:1.6;
+}
+
+.bottom-spacer{ height:36px; }
+</style>
+<body>
+
+<script>
+function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+</script>
+
+<div class="hero">
+  <div class="hero-flag">🇯🇵</div>
+  <div class="hero-title">하코다테 연말연시 일정표</div>
+  <div class="hero-sub">12/29(화) — 1/1(금) · 3박 4일</div>
+  <div class="hero-cities">
+    <div class="city-badge" onclick="scrollToSection('sec-yunokawa')">♨️ Yunokawa 1박</div>
+    <div class="city-badge" onclick="scrollToSection('sec-hakodate')">🌃 Hakodate 2박</div>
+  </div>
+  <div class="hero-note">✈️ 항공편 미정 · 숙소: 유노카와 료칸 1박 + 하코다테역 근처 호텔 2박 연박<br>✨ Hakodate Winter Lights 일루미네이션 2026.12.1 – 2027.2.28 (해질녘~22:00) · 크리스마스 판타지(바다 위 트리)는 12/25 종료</div>
+</div>
+
+<div class="section-header" id="sec-yunokawa">
+  <div class="section-left">
+    <span class="section-emoji">♨️</span>
+    <span class="section-city">Yunokawa</span>
+    <span class="section-period">12/29 – 12/30</span>
+  </div>
+  <span class="section-hotel tbd">료칸 미정</span>
+</div>
+
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-left">
+      <span class="day-num">1일차</span>
+      <span class="day-date">12/29(화)</span>
+    </div>
+    <span class="day-theme">✈️ 도착 & 온천 료칸</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot blue"></div>
+      <div class="tl-content">
+        <div class="tl-label main">하코다테 공항 도착 → 유노카와 온천</div>
+        <div class="tl-desc">공항에서 차로 약 10분, 바로 료칸 체크인</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">원숭이 온천 (열대식물원) & 족욕</div>
+        <div class="tl-desc">유노카와 온천가 산책</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange"></div>
+      <div class="tl-content">
+        <div class="tl-label main">료칸 석식 & 온천</div>
+        <div class="tl-desc">저녁엔 유노카와 일루미네이션 구경 · 올해부터 유노카와에서도 겨울 불꽃놀이 개최 (일정 공식 확인)</div>
+        <div class="tl-tags"><span class="tag tag-purple">✨ Winter Lights</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header" id="sec-hakodate">
+  <div class="section-left">
+    <span class="section-emoji">🌃</span>
+    <span class="section-city">Hakodate</span>
+    <span class="section-period">12/30 – 1/1</span>
+  </div>
+  <span class="section-hotel tbd">역 근처 호텔 미정</span>
+</div>
+
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-left">
+      <span class="day-num">2일차</span>
+      <span class="day-date">12/30(수)</span>
+    </div>
+    <span class="day-theme">🦑 아침시장 & 오누마 당일치기</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot blue"></div>
+      <div class="tl-content">
+        <div class="tl-label main">체크아웃 → 시덴(노면전차)으로 하코다테역</div>
+        <div class="tl-desc">역 근처 호텔에 짐 맡기기</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">하코다테 아침시장</div>
+        <div class="tl-desc">해산물 덮밥 아침 · 오징어 낚시 체험 · 12/30까지는 거의 평소처럼 영업</div>
+        <div class="tl-tags"><span class="tag tag-star">⭐ 정상영업 마지막 날</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot blue"></div>
+      <div class="tl-content">
+        <div class="tl-label main">JR 하코다테 → 오누마코엔역</div>
+        <div class="tl-desc">특급 약 30분 안팎</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">오누마 국정공원</div>
+        <div class="tl-desc">설경 호수 & 고마가타케 산책 · 명물 오누마 경단 · 12월엔 선착장 빙어 낚시 (얼음 위 낚시는 보통 1월 초부터)</div>
+        <div class="tl-tags"><span class="tag tag-gold">체험은 업체에 운영 여부 확인</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange"></div>
+      <div class="tl-content">
+        <div class="tl-label main">저녁 · 하코다테 복귀, 역 앞·다이몬 일루미네이션</div>
+        <div class="tl-desc">기념품은 오늘까지 사두기 (31일·1일 휴무 많음)</div>
+        <div class="tl-tags"><span class="tag tag-purple">✨ Winter Lights</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tbd-banner">🧤 오누마는 시내보다 눈 많고 더 추움 · 방한장갑·모자·미끄럼 방지 신발 필수 · 연말 휴무 대비해 점심 식당 미리 체크</div>
+</div>
+
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-left">
+      <span class="day-num">3일차</span>
+      <span class="day-date">12/31(목)</span>
+    </div>
+    <span class="day-theme">⛪ 모토마치 & 하코다테산 야경</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">모토마치 언덕길</div>
+        <div class="tl-desc">하치만자카 · 구 하코다테구 공회당 · 하리스토스 정교회 · 가톨릭 모토마치 교회</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">가네모리 붉은 벽돌 창고 & 베이 지역</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange"></div>
+      <div class="tl-content">
+        <div class="tl-label main">해질녘 · 하코다테산 로프웨이 야경</div>
+        <div class="tl-desc">겨울 일몰 16시 전후, 일찍 올라가 자리 잡기 · 강풍 시 운휴 → 버스/택시 · 12/31 운영시간 확인</div>
+        <div class="tl-tags"><span class="tag tag-red">로프웨이 운영 확인</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange"></div>
+      <div class="tl-content">
+        <div class="tl-label main">해넘이 · 호텔에서</div>
+        <div class="tl-desc">31일 밤은 문 닫는 식당 많음 → 이른 저녁 또는 하세가와 스토어 야키토리 도시락 · 해넘이 소바 🍜</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="day-block">
+  <div class="day-header">
+    <div class="day-left">
+      <span class="day-num">4일차</span>
+      <span class="day-date">1/1(금)</span>
+    </div>
+    <span class="day-theme star">🌅 새해 해돋이 & 출국</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot blue"></div>
+      <div class="tl-content">
+        <div class="tl-label main">새벽 · 택시로 고료카쿠 타워 (역에서 약 10분)</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">고료카쿠 타워 해돋이</div>
+        <div class="tl-desc">지난 설날엔 6:30 특별영업 + 해돋이 직후 사자춤 공연 · 올해 운영은 공식 사이트 확인</div>
+        <div class="tl-tags"><span class="tag tag-star">⭐ 설날 한정</span><span class="tag tag-gold">운영 확인</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">고료카쿠 공원 산책</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">📍</div>
+      <div class="tl-content">
+        <div class="tl-label main">하코다테 하치만구 하쓰모데 (새해 첫 참배)</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot blue"></div>
+      <div class="tl-content">
+        <div class="tl-label main">공항 이동 & 출국</div>
+      </div>
+    </div>
+  </div>
+  <div class="tbd-banner">⚠️ 1/1~3 아침시장은 약 30~40곳(식당 위주)만 영업 · 쇼핑몰·식당 상당수 휴무 · 빙판길 미끄럼 방지 신발 필수 · 시덴 1일권 활용</div>
+</div>
+
+<div class="bottom-spacer"></div>
+</body>
+</html>
