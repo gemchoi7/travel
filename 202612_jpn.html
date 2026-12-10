@@ -79,6 +79,12 @@ padding:4px 10px; border-radius:20px; font-weight:700;
   color:#a08a3c; background:#fbf4e2; cursor:default;
 }
 .section-hotel.tbd:hover{ background:#fbf4e2; color:#a08a3c; transform:none; }
+.hotel-note{
+font-size:11.5px; color:#3d6b8a; background:#f4f8fb;
+padding:8px 18px; border-bottom:1px solid #e6eef4;
+line-height:1.55; font-weight:500;
+}
+.hotel-note b{ font-weight:800; }
 
 .day-block{ background:#fff; margin-bottom:8px; }
 .day-header{
@@ -167,6 +173,7 @@ line-height:1.6;
 
 .bottom-spacer{ height:36px; }
 </style>
+</head>
 <body>
 
 <script>
@@ -177,12 +184,12 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
   <a href="./202612_jpn_food.html" class="util-link" style="top:22px;">🍽 맛집리스트</a>
   <div class="hero-flag">🇯🇵</div>
   <div class="hero-title">하코다테 연말연시 일정표</div>
-  <div class="hero-sub">12/29(화) — 1/1(금) · 3박 4일</div>
+  <div class="hero-sub">12/29(화) — 1/1(금) · 3박 4일 · 2인</div>
   <div class="hero-cities">
     <div class="city-badge" onclick="scrollToSection('sec-yunokawa')">♨️ Yunokawa 1박</div>
     <div class="city-badge" onclick="scrollToSection('sec-hakodate')">🌃 Hakodate 2박</div>
   </div>
-  <div class="hero-note">✈️ 제주항공 7C1513 인천 13:10 → 하코다테 15:30경 (12/29) · 7C1514 하코다테 16:30 → 인천 (1/1)<br>🏨 숙소: 유노카와 료칸 1박 + 하코다테역 근처 호텔 2박 연박<br>✨ Hakodate Winter Lights 일루미네이션 2026.12.1 – 2027.2.28 (해질녘~22:00) · 크리스마스 판타지(바다 위 트리)는 12/25 종료</div>
+  <div class="hero-note">✈️ 제주항공 7C1513 인천 13:10 → 하코다테 15:30경 (12/29) · 7C1514 하코다테 16:30 → 인천 (1/1)<br>🏨 숙소: 유노카와 프린스 호텔 나기사테이 1박 + 호텔 마이스테이즈 하코다테 스테이션 2박<br>✨ Hakodate Winter Lights 일루미네이션 2026.12.1 – 2027.2.28 (해질녘~22:00) · 크리스마스 판타지(바다 위 트리)는 12/25 종료</div>
 </div>
 
 <div class="section-header" id="sec-yunokawa">
@@ -191,8 +198,9 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
     <span class="section-city">Yunokawa</span>
     <span class="section-period">12/29 – 12/30</span>
   </div>
-  <span class="section-hotel tbd">료칸 미정</span>
+  <a class="section-hotel" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B9%AF%E3%81%AE%E5%B7%9D%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%E6%B8%9A%E4%BA%AD%20%E5%87%BD%E9%A4%A8" target="_blank" rel="noopener">🏨 나기사테이 📍</a>
 </div>
+<div class="hotel-note">♨️ 유노카와 프린스 호텔 나기사테이 · 1박 2식 · <b>12/14까지 무료취소</b></div>
 
 <div class="day-block">
   <div class="day-header">
@@ -214,7 +222,7 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-dot blue"></div>
       <div class="tl-content">
         <div class="tl-label main">공항 → 유노카와 온천</div>
-        <div class="tl-desc">차로 약 10분, 바로 료칸 체크인 · 도착 즈음 이미 해가 짐</div>
+        <div class="tl-desc">차로 약 10분, 바로 료칸 체크인(도착 예정 16:30) · 도착 즈음 이미 해가 짐</div>
       </div>
     </div>
     <div class="tl-item">
@@ -229,7 +237,7 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-dot orange"></div>
       <div class="tl-content">
         <div class="tl-label main">료칸 석식 & 온천</div>
-        <div class="tl-desc">저녁엔 유노카와 일루미네이션 구경 · 올해부터 유노카와에서도 겨울 불꽃놀이 개최 (일정 공식 확인)</div>
+        <div class="tl-desc">석식 후 유노카와 겨울 조명(湯の川冬の灯り) 산책 — 일몰~22:00, 鮫川沿·足湯 '유메구리 부대' · 겨울 불꽃놀이는 2027년 1월 금·토 8회뿐이라 12/29에는 없음</div>
         <div class="tl-tags"><span class="tag tag-purple">✨ Winter Lights</span></div>
       </div>
     </div>
@@ -242,8 +250,9 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
     <span class="section-city">Hakodate</span>
     <span class="section-period">12/30 – 1/1</span>
   </div>
-  <span class="section-hotel tbd">역 근처 호텔 미정</span>
+  <a class="section-hotel" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E5%87%BD%E9%A4%A8%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener">🏨 마이스테이즈 📍</a>
 </div>
+<div class="hotel-note">🏨 호텔 마이스테이즈 하코다테 스테이션 · 하코다테역 앞 · 금연 킹룸 · <b>12/28까지 무료취소</b></div>
 
 <div class="day-block">
   <div class="day-header">
@@ -265,8 +274,16 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-pin">📍</div>
       <div class="tl-content">
         <div class="tl-label main">하코다테 아침시장</div>
-        <div class="tl-desc">해산물 덮밥 아침 · 오징어 낚시 체험 · 12/30까지는 거의 평소처럼 영업</div>
+        <div class="tl-desc">해산물 덮밥 아침 · 활오징어 낚시(駅二市場) 7:00~14:00 — 12/30까지 영업, 12/31~1/4 휴무</div>
         <div class="tl-tags"><span class="tag tag-star">⭐ 정상영업 마지막 날</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">🍽</div>
+      <div class="tl-content">
+        <div class="tl-label main">12:00 메종 후지야 하코다테 런치 (2인)</div>
+        <div class="tl-desc">maison FUJIYA Hakodate · 모토마치 니짓켄자카 언덕 단독주택 레스토랑 · 12:00 예약 · 12/26까지 무료취소</div>
+        <div class="tl-tags"><span class="tag tag-orange">🍽 예약 12:00</span><span class="tag tag-gold">12/26까지 무료취소</span></div>
       </div>
     </div>
     <div class="tl-item">
@@ -303,7 +320,7 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-dot orange"></div>
       <div class="tl-content">
         <div class="tl-label main">저녁 · 하치만자카 & 역 앞·다이몬 일루미네이션</div>
-        <div class="tl-desc">식당 정상영업하는 마지막 저녁 — 럭키 피에로·시오라멘·이자카야</div>
+        <div class="tl-desc">식당 정상영업하는 마지막 저녁 — 럭키 피에로 베이에리어(21:00까지)·다이몬요코초 이자카야 대부분 영업 · 아지사이 본점은 15:30에 닫아 이날 불가</div>
         <div class="tl-tags"><span class="tag tag-purple">✨ Winter Lights</span></div>
       </div>
     </div>
@@ -323,15 +340,30 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-dot blue"></div>
       <div class="tl-content">
         <div class="tl-label main">JR 하코다테 → 오누마코엔역</div>
-        <div class="tl-desc">특급 약 30분 안팎</div>
+        <div class="tl-desc">특급 약 30분 안팎 · 12/30~1/3은 휴일 시각표 운행</div>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-pin">📍</div>
       <div class="tl-content">
         <div class="tl-label main">오누마 국정공원</div>
-        <div class="tl-desc">설경 호수 & 고마가타케 산책 · 오누마 유선 빙어 낚시: 12월은 선착장 낚시, 9:00~16:00, 성인 3,000엔 (작년엔 1/1부터 얼음 위 낚시) · 오누마 경단 '누마노야'는 연말연시 휴무로 안내됨 → 31일은 못 살 가능성 큼</div>
-        <div class="tl-tags"><span class="tag tag-gold">12/31 운영 전화 확인</span></div>
+        <div class="tl-desc">설경 호수 & 고마가타케 산책 · 오누마 경단 '누마노야'는 12/29~1/1 휴무, 오누마 유선 빙어낚시는 12/30~1/1 휴업 — 이번엔 둘 다 불가</div>
+        <div class="tl-tags"><span class="tag tag-red">누마노야 휴무</span><span class="tag tag-red">오누마 유선 휴무</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">🎣</div>
+      <div class="tl-content">
+        <div class="tl-label main">빙어낚시 · 타이코엔(太公園)</div>
+        <div class="tl-desc">9:00~14:30 현장접수, 예약 불필요 · 2시간 성인 2,000엔 · 직전 두 시즌 연말 휴무 없이 영업(올해 공지 12월 중순) · 얼음 위 낚시는 1월 상순부터</div>
+        <div class="tl-tags"><span class="tag tag-green">12/31 영업</span><span class="tag tag-gold">현장접수</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-pin">🍽</div>
+      <div class="tl-content">
+        <div class="tl-label main">점심 · 포로토칸 오누마 전망각(ポロト館)</div>
+        <div class="tl-desc">오누마코엔역 도보 2분 · 9:00~16:00 연중무휴 · 12/31에 가장 확실한 점심</div>
       </div>
     </div>
     <div class="tl-item">
@@ -343,12 +375,13 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
     <div class="tl-item">
       <div class="tl-dot orange"></div>
       <div class="tl-content">
-        <div class="tl-label main">해넘이 · 호텔에서</div>
-        <div class="tl-desc">31일 밤은 문 닫는 식당 많음 → 이른 저녁 또는 하세가와 스토어 야키토리 도시락 · 해넘이 소바 🍜</div>
+        <div class="tl-label main">해넘이 · 시내 저녁</div>
+        <div class="tl-desc">12/31 확실히 여는 곳 — 다이몬요코초 龍鳳·いか家·클럽하우스, 역 앞 雅家 역앞본점(17:00~23:30), 하세가와 스토어(무휴 · 24시간 점포 있음) · 해넘이 소바 🍜</div>
+        <div class="tl-tags"><span class="tag tag-green">12/31 영업 확인</span></div>
       </div>
     </div>
   </div>
-  <div class="tbd-banner">🧤 오누마는 시내보다 눈 많고 더 추움 · 방한장갑·모자·미끄럼 방지 신발 필수 · 12/31이라 쉬는 가게 많을 수 있음 → 점심·간식 미리 체크</div>
+  <div class="tbd-banner">🧤 오누마는 시내보다 눈 많고 더 추움 · 방한장갑·모자·미끄럼 방지 신발 필수 · 공원 안내소 12/31~1/2 휴관, 공원 화장실은 겨울 폐쇄 → 오누마 남주차장 화장실 이용</div>
 </div>
 
 <div class="day-block">
@@ -370,8 +403,8 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
       <div class="tl-pin">📍</div>
       <div class="tl-content">
         <div class="tl-label main">고료카쿠 타워 해돋이</div>
-        <div class="tl-desc">지난 설날엔 6:30 특별영업 + 해돋이(7시 무렵) 직후 사자춤 · 성인 1,200엔 · 2027년 설날 운영은 아직 미발표 → 공식 사이트 확인</div>
-        <div class="tl-tags"><span class="tag tag-star">⭐ 설날 한정</span><span class="tag tag-gold">운영 확인</span></div>
+        <div class="tl-desc">작년 설날은 6:30 특별영업 + 일출(7:04경) 직후 사자춤 · 전망 성인 1,200엔(2027-04부터 1,500엔) · 2027년 설날 운영은 아직 미발표 → 12/15경 공지 예정</div>
+        <div class="tl-tags"><span class="tag tag-star">⭐ 설날 한정</span><span class="tag tag-gold">12/15경 공지</span></div>
       </div>
     </div>
     <div class="tl-item">
@@ -396,8 +429,9 @@ function scrollToSection(id) { document.getElementById(id).scrollIntoView({ beha
     <div class="tl-item">
       <div class="tl-dot blue"></div>
       <div class="tl-content">
-        <div class="tl-label main">14:30까지 공항 도착 (출발 2시간 전)</div>
-        <div class="tl-desc">역 앞 버스터미널에서 공항 셔틀버스 약 20분 (700엔) · 13:30~14:00 사이 출발 권장 · 설날 시간표 확인</div>
+        <div class="tl-label main">13:30 셔틀버스 → 공항 13:50 도착</div>
+        <div class="tl-desc">하코다테역 11번 승강장 출발 · 약 20분, 성인 700엔, 예약 불필요(선착) · 역 앞은 선불 · 13:20출발(13:40착)도 여유</div>
+        <div class="tl-tags"><span class="tag tag-blue">겨울 시각표 1/4까지</span></div>
       </div>
     </div>
     <div class="tl-item">
